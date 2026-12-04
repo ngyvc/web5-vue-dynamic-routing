@@ -1,0 +1,32 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # ----------------------------------------------------------------------
+  # 1. WORDPRESS (/wp-portfolio)
+  # ----------------------------------------------------------------------
+  RewriteRule ^wp-portfolio/index\.php$ - [L]
+  RewriteCond %{REQUEST_URI} ^/wp-portfolio/ [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /wp-portfolio/index.php [L]
+
+  # ----------------------------------------------------------------------
+  # 2. VUE SUB-PROJECT: CLIENT (/client)
+  # ----------------------------------------------------------------------
+  RewriteRule ^client/index\.html$ - [L]
+  RewriteCond %{REQUEST_URI} ^/client/ [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /client/index.html [L]
+
+  # ----------------------------------------------------------------------
+  # 3. VUE SUB-PROJECT: PORTFOLIO (Root / or /portfolio)
+  # ----------------------------------------------------------------------
+  # Handle Vue Router history mode for /portfolio
+  RewriteRule ^portfolio/index\.html$ - [L]
+  RewriteCond %{REQUEST_URI} ^/portfolio/ [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /portfolio/index.html [L]
+</IfModule>
