@@ -1,6 +1,6 @@
 <script setup>
 
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, ref, watch, watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 const route = useRoute()
 const router = useRouter()
@@ -69,11 +69,18 @@ watch(
     }
 )
 
+watchEffect(() => {
+    if (category.value.length > 0) {
+        document.title = `${category.value[0]?.name} - ${route.name} - App Name` // Replace "App Name" with your app's name
+    }
+})
+
+
 </script>
 
 <template>
     <section class="single-project" v-if="loaded">
-        <h1>{{ category[0]?.slug }} - {{ category[0]?.id }}</h1>
+        <h1>{{ category[0]?.name }} - {{ category[0]?.id }}</h1>
         <a href="https://wordpress.org/plugins/post-types-order/" target="_blank" rel="noopener noreferrer">Post Types
             Order plugin</a>
         <div class="projects-grid" v-if="projectsLoaded">

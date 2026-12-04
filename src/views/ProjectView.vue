@@ -1,6 +1,6 @@
 <script setup>
 
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, ref, watch, watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 const route = useRoute()
 const router = useRouter()
@@ -43,6 +43,12 @@ watch(
     }
   }
 )
+
+watchEffect(() => {
+  if (wordpress.value.length > 0) {
+    document.title = `${wordpress.value[0]?.title?.rendered} - ${route.name} - App Name` // Replace "App Name" with your app's name
+  }
+})
 
 </script>
 
