@@ -69,4 +69,9 @@ const router = createRouter({
   },
 });
 
+router.beforeEach((to) => {
+  const defaultTitle = "App Name"; // Replace with your app's default title
+  document.title = to.name ? `${to.name} - ${defaultTitle}` : defaultTitle;
+});
+
 export default router;
