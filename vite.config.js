@@ -15,4 +15,9 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  base: "/web5-vue-dynamic-routing/", // Set the base path for the application
+  build: {
+    outDir: "../public_html/web5-vue-dynamic-routing", // Set the output directory for the build
+    emptyOutDir: true, // Clear the output directory before building
+  },
 })
